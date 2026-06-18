@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: archuser
+      POSTGRES_PASSWORD: archpass
+      POSTGRES_DB: archdiagram
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./collaboration/src/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U archuser"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  collaboration:
+    build: ./collaboration
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      DATABASE_URL: postgresql://archuser:archpass@postgres:5432/archdiagram
+      NODE_ENV: production
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./collaboration:/app
+      - /app/node_modules
+
+  export:
+    build: ./export-service
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+    volumes:
+      - ./export-service:/app
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - collaboration
+      - export
+
+volumes:
+  postgres_data:

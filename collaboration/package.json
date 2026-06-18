@@ -1,0 +1,33 @@
+{
+  "name": "collaboration-service",
+  "version": "1.0.0",
+  "description": "Real-time collaborative document editing service with Yjs CRDT",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "watch": "tsc --watch"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "lib0": "^0.2.85",
+    "pg": "^8.11.3",
+    "uuid": "^9.0.1",
+    "ws": "^8.14.2",
+    "y-protocols": "^1.0.6",
+    "y-websocket": "^1.5.1",
+    "yjs": "^13.6.10"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.0",
+    "@types/pg": "^8.10.9",
+    "@types/uuid": "^9.0.7",
+    "@types/ws": "^8.5.10",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.3.2"
+  }
+}
